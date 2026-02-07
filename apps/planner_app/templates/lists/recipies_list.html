@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<section class="top-container">
+    <div class="container">
+        <a href="{% url "add_recipe" %}" class="btn-main">
+            Add Recipe
+        </a>
+    </div>
+</section>
+
+<section 
+    x-data='{
+    {% for object in object_list %}
+    "show_recipe_{{ object.pk }}": false,
+    {% endfor %}
+    }'
+>
+    <div class="container_grid_four_wide">
+        {% for object in object_list %}
+        <button
+            class="item btm-main"
+            hx-trigger="click"
+            hx-get="{% url "show_recipe" slug=object.pk %}"
+            hx-target="#show_details_{{ object.pk }}"
+            hx-swap="innerHtml"
+            @click="show_recipe_{{ object.pk }}=!show_recipe_{{ object.pk }}"
+        >
+        <p>Show recipe</p>
+        </button>
+        <div class="item">
+            <p>{{ object.name }}</p>
+        </div>
+        <div class="item">
+            <p>{{ object.get_categories_list }}</p>
+        </div>
+        <div class="item">
+            <a class="btn-main" href="{% url "update_recipe" slug=object.pk %}">Edit</a>
+        </div>
+        <div x-show="show_recipe_{{ object.pk }}" id="show_details_{{ object.pk }}" class="item-span"></div>
+        {% empty %}
+        <div class="item">
+            <p>Please add some recipes</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="bot-container">
+    <div class="container">
+        <span class="step-links">
+            {% if page_obj.has_previous %}
+                <a href="?page=1">&laquo; first</a>
+                <a href="?page={{ page_obj.previous_page_number }}">previous</a>
+            {% endif %}
+    
+            <span class="current">
+                Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}.
+            </span>
+    
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}">next</a>
+                <a href="?page={{ page_obj.paginator.num_pages }}">last &raquo;</a>
+            {% endif %}
+        </span>
+    </div>
+</section>
+
+{% endblock %}

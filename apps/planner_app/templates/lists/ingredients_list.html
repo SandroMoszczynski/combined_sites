@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<section class="top-container">
+    <div class="container" x-data='{"show_ingredients": false}'>
+        <button 
+            hx-get="{% url "add_ingredient" %}" 
+            hx-trigger="click"
+            hx-target="#add_ingredient_div"
+            hx-swap="innerHtml"
+            class="btn-main"
+            @click="show_ingredients=!show_ingredients"
+        >
+            Add ingredient
+        </button>
+        <div x-show="show_ingredients" id="add_ingredient_div"></div>
+    </div>
+</section>
+
+<section>
+    <div class="container_grid_index">
+        {% for object in object_list %}
+        <div class="item">
+            <p>{{ object.name }}</p>
+        </div>
+        <div class="item">
+            <p>{{ object.description }}</p>
+        </div>
+        <div class="item">
+            <p>{{ object.pk }}</p>
+        </div>
+        {% empty %}
+        <div class="item">
+            <p>Please add some ingredients</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="bot-container">
+    <div class="container">
+        <span class="step-links">
+            {% if page_obj.has_previous %}
+                <a href="?page=1">&laquo; first</a>
+                <a href="?page={{ page_obj.previous_page_number }}">previous</a>
+            {% endif %}
+    
+            <span class="current">
+                Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}.
+            </span>
+    
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}">next</a>
+                <a href="?page={{ page_obj.paginator.num_pages }}">last &raquo;</a>
+            {% endif %}
+        </span>
+    </div>
+</section>
+
+{% endblock %}

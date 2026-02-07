@@ -1,0 +1,12 @@
+{% load static %}
+<form
+    id="add-ingredient-form"
+    hx-post="{% url "add_ingredient" %}" 
+    hx-swap="outHtml"
+    hx-target="#add_ingredient_div"
+    hx-headers='{"HX-Refresh": true}'
+>
+    {% csrf_token %}
+    {{ form }}
+    <input type="submit" value="Submit" form="add-ingredient-form">
+</form>

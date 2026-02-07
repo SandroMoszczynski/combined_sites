@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    {% block links %}
+    <link href='https://fonts.googleapis.com/css?family=Raleway:400, 600' rel='stylesheet' type='text/css'>
+    <link href="{% static 'favicon.ico' %}" rel="icon">
+    <link href="{% static 'style.css' %}" rel='stylesheet'>
+    <script src="{% static 'htmx.min.js' %}" defer></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    {% endblock %}
+</head>
+
+<body>
+{% block header %}
+
+<header>
+    <nav>
+        <ul>
+            {# <li><a href="{% url 'home' %}" >Home page</a></li> #}
+            <li><a href="{% url 'search_recipes' %}" >Search Recipes</a></li>
+            <li><a href="{% url 'search_ingredients' %}" >Search Ingredients</a></li> 
+            <li><a href="{% url 'add_recipe' %}" > Add Recipes</a></li>
+        </ul>
+    </nav>
+</header>
+
+{% endblock %}
+
+{% block content %}{% endblock %}
+
+{% block footer %}
+
+<footer>
+    <div class="container">
+        <p>&copy; Contact info; Email: <a href = "mailto: sandromarcus@hotmail.co.uk">sandromarcus@hotmail.co.uk</p>
+    </div>
+</footer>
+
+{% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,45 @@
+services:
+  admin:
+    build: .
+    restart: unless-stopped
+    command: >
+      /bin/sh -c "python -Wd projects/manage_admin.py check
+      && python projects/manage_admin.py migrate -v 1
+      && exec python projects/manage_admin.py runserver --skip-checks 0.0.0.0:8000"
+    volumes:
+      - .:/code
+    ports:
+      - "8000:8000"
+  
+  online_cv:
+    build: .
+    restart: unless-stopped
+    command: >
+      /bin/sh -c "python -Wd projects/manage_online_cv.py check
+      && exec python projects/manage_online_cv.py runserver --skip-checks 0.0.0.0:8001"
+    volumes:
+      - .:/code
+    ports:
+      - "8001:8001"
+
+  dndsite:
+    build: .
+    restart: unless-stopped
+    command: >
+      /bin/sh -c "python -Wd projects/manage_dndsite.py check
+      && exec python projects/manage_dndsite.py runserver --skip-checks 0.0.0.0:8002"
+    volumes:
+      - .:/code
+    ports:
+      - "8002:8002"
+
+  planner:
+    build: .
+    restart: unless-stopped
+    command: >
+      /bin/sh -c "python -Wd projects/manage_planner.py check
+      && exec python projects/manage_planner.py runserver --skip-checks 0.0.0.0:8003"
+    volumes:
+      - .:/code
+    ports:
+      - "8003:8003"

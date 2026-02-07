@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="top-container"></div>
+<div class="container">
+    <form id="add-recipe-form" action="{% url "add_recipe" %}" method="POST">
+        {% csrf_token %}
+        {% for field in form %}
+        <div>
+            {% if field.name == "ingredients" %}
+            {{field }}
+    
+            {% else %}
+             {{ field }}
+            {% endif %}
+        </div>
+        {% endfor %}
+        <input type="submit" value="Submit" form="add-recipe-form">
+    </form>
+
+    <button 
+        hx-get="{% url "add_ingredient" %}" 
+        hx-trigger="click"
+        hx-target="#add_ingredient_div"
+        hx-swap="innerHtml"
+    >
+        Add ingredient
+    </button>
+    <div id="add_ingredient_div"></div>
+</div>
+
+{% endblock %}

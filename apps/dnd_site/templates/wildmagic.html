@@ -1,0 +1,71 @@
+{% load static %}
+
+<head>
+    <script defer src="{% static 'js/wildmagic.js' %}"></script>  
+    <link rel="stylesheet" type='text/css' href="{% static 'css/styles.css' %}">
+    <script>
+        var csrfToken = '{{ csrf_token }}';
+    </script>
+</head>
+
+<main>
+    <div class="wrapper-cols-3 center-contents box-container shadow">
+        <!--  left cols -->
+        <div class="wrapper-cols-1 col-left center-self-top">
+            <div class="col-left center-self-top space-box">
+                <button id="rolld100" class="btn bg-gradient-blue">Roll a D100</button>
+            </div>
+            <div id="roll_result_d100" hidden class="col-left box center-self space-box shadow">
+                <p id="value"></p>
+                <p id="effect"></p>
+                <a id="url" target="_blank" hidden>Link to effect</a>
+            </div>
+        </div>
+
+        <!-- center cols -->
+        <div id="start_roll" class="wrapper-cols-1 col-center center-self-top">
+            <div class="col-left center-self-top space-box">
+                <button id="rolld6" class="btn bg-gradient-blue" >Roll a D6</button>
+            </div>
+
+            <div id="start_roll_result" hidden class="col-left box center-self space-box shadow">
+                <p id="value"></p>
+                <p id="effect"></p>
+                <a id="url" target="_blank" hidden>Link to effect</a>
+            </div>
+
+            <div id="selection_input" hidden class="col-left box center-self space-box shadow">
+                <p>Good roll!! Select a starting value:</p>
+                <input class="input" type="number" id="d10_input"  min="1" max="100" step="1" placeholder="Select Starting value">
+            </div>
+
+            <div id="selection_roll" hidden class="col-left center-self space-box">
+                <button id="rolld10" class="btn bg-gradient-blue">Roll a D10</button>
+            </div>
+
+            <div id="selection_roll_result" hidden class="col-left box center-self space-box shadow">
+                <p id="value"></p>
+                <p id="effect"></p>
+                <a id="url" target="_blank">Link to effect</a>
+            </div>
+        </div>
+
+        <!-- right cols -->
+        <div class="wrapper-cols-1 col-right center-self-top">
+            <div class="col-left center-self-top space-box">
+                <button id="rolld10_right" class="btn bg-gradient-blue">Roll a D10</button>
+            </div>
+            <div class="col-left center-self box space-box shadow">
+                <p>Choose where to start:</p>
+                <input class="input" type="number" id="d10_input_right"  min="1" max="100" step="1" placeholder="Select Starting value">
+            </div>
+            <div id="selection_roll_result_right" hidden class="col-left box center-self space-box shadow">
+                <p id="value"></p>
+                <p id="effect"></p>
+                <a id="url" target="_blank">Link to effect</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+

@@ -1,0 +1,112 @@
+.test {
+    background-color: blue;
+}
+
+.wrapper-cols-3 {
+    display:grid; 
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    grid-auto-rows: minmax(100px, auto);
+    margin-left: auto;
+    margin-right: auto;
+    min-height: 60vh;
+}
+
+.wrapper-cols-1 {
+    display:grid; 
+    grid-template-columns: repeat(1, 1fr);
+    gap: 10px;
+    grid-auto-rows: minmax(100px, auto);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.col-center {
+    grid-column: 2;
+}
+
+.col-left {
+    grid-column: 1;
+}
+
+.col-right {
+    grid-column: 3;
+}
+
+.box {
+    border: solid;
+    border-radius: 5px;
+    border-color: rgba(110, 105, 105, 0.849);
+    border-width: 1px;
+    background-color: antiquewhite;
+}
+
+.box-container {
+    border: solid;
+    border-radius: 5px;
+    border-color: rgba(110, 105, 105, 0.849);
+    border-width: 1px;
+    background-color: rgb(236, 235, 234);
+    width: 80%;
+}
+
+.center-contents {
+    align-items: center;
+    justify-content: center;
+}
+
+.center-self {
+    align-self: center;
+    justify-self: center;
+}
+
+.center-self-top {
+    align-self: start;
+    justify-self: center;  
+}
+
+.space-box {
+    margin: 10px 10px 10px 10px;
+    padding: 10px 10px 10px 10px;
+}
+
+.btn {
+    border: solid;
+    border-radius: 5px;
+    border-color: rgba(52, 45, 94, 0.849);
+    border-width: 1px;
+    /*background-color: rgb(136, 129, 201);*/
+    color:rgb(200, 199, 204);
+    margin: 10px 10px 10px 10px;
+    padding: 10px 10px 10px 10px;
+    cursor: pointer;
+}
+.btn:hover {
+    background-color: rgb(73, 63, 161)
+}
+
+.shadow {
+    box-shadow: 5px 5px 2px rgb(139, 137, 137);
+}
+
+.fixed {
+
+}
+
+.input {
+    border: solid;
+    border-radius: 5px;
+    border-color: rgba(110, 105, 105, 0.849);
+    border-width: 2px;
+    background-color: rgb(182, 181, 189);
+    color:rgb(244, 240, 253);
+    margin: 10px 10px 10px 10px;
+    padding: 10px 10px 10px 10px;   
+}
+
+.bg-gradient-blue {
+    background: linear-gradient(90deg, rgba(209, 209, 228, 0.8), rgba(15, 15, 226, 0.3) 5%),    
+                linear-gradient(180deg, rgba(224, 224, 241, 0.8), rgba(14, 14, 212, 0.3) 5%),       
+                linear-gradient(270deg, rgba(223, 223, 235, 0.8), rgba(15, 15, 212, 0.3) 5%),
+                linear-gradient(360deg, rgba(213, 213, 224, 0.8), rgba(18, 18, 192, 0.3) 5%);
+}

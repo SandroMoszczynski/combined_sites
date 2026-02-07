@@ -1,0 +1,5 @@
+{% for ingredient in object_list %}
+    <option value="{{ ingredient.pk }}">
+        {{ ingredient.name }}
+    </option>
+{% endfor %}
